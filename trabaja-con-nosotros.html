@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trabaja con Nosotros – Rental Holidays</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ocean: #1a4a6b;
+      --sky: #3a7ca5;
+      --sand: #f5ede0;
+      --terracota: #c0623c;
+      --white: #fdfaf6;
+      --text: #2a2118;
+      --muted: #7a6e63;
+      --border: #ddd3c5;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ─────────────────────────────────────── */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--ocean) 0%, var(--sky) 60%, #5fa8d3 100%);
+      padding: 64px 24px 90px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, .06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(212, 168, 83, .12) 0%, transparent 40%);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: var(--white);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      background: transparent;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: white;
+      letter-spacing: .04em;
+      line-height: 1.1;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: .8rem;
+      font-weight: 400;
+      letter-spacing: .18em;
+      opacity: .85;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 600;
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, .82);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* ── CARD ─────────────────────────────────────── */
+    .card-wrap {
+      max-width: 780px;
+      margin: -28px auto 0;
+      padding: 0 20px 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 44px 48px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .08);
+      animation: fadeUp .35s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ── UPLOAD ZONE ──────────────────────────────── */
+    .upload-area {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 52px 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s;
+      background: var(--sand);
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .upload-area:hover,
+    .upload-area.dragover {
+      border-color: var(--sky);
+      background: #eef5fb;
+    }
+
+    .upload-area input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--ocean), var(--sky));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 4px 16px rgba(26, 74, 107, .25);
+    }
+
+    .upload-icon svg {
+      color: white;
+    }
+
+    .upload-area h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .upload-area p {
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .upload-area .formats {
+      margin-top: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 3px 12px;
+      font-size: .78rem;
+      color: var(--muted);
+      margin: 3px;
+    }
+
+    .file-preview {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      background: #eef8f1;
+      border: 1.5px solid #a8d5b5;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+    }
+
+    .file-preview.visible {
+      display: flex;
+    }
+
+    .file-preview svg {
+      color: #2e7d4f;
+      flex-shrink: 0;
+    }
+
+    .file-preview span {
+      font-size: .9rem;
+      font-weight: 500;
+      color: #2a4a33;
+    }
+
+    .file-remove {
+      margin-left: auto;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #888;
+      font-size: 1.1rem;
+      padding: 2px 6px;
+    }
+
+    .file-remove:hover {
+      color: var(--terracota);
+    }
+
+    /* ── SECTION TITLE ────────────────────────────── */
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ocean);
+      margin: 32px 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* ── FORM FIELDS ──────────────────────────────── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 24px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.span2 {
+      grid-column: span 2;
+    }
+
+    label {
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    label .req {
+      color: var(--terracota);
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .97rem;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--text);
+      outline: none;
+      transition: border .2s, box-shadow .2s;
+      width: 100%;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(58, 124, 165, .12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a6e63' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    /* ── SUBMIT ───────────────────────────────────── */
+    .submit-row {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .privacy-note {
+      font-size: .82rem;
+      color: var(--muted);
+      flex: 1;
+      line-height: 1.45;
+    }
+
+    .privacy-note a {
+      color: var(--sky);
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #cc1f1f, #e03030);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 32px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .25s;
+      box-shadow: 0 4px 18px rgba(180, 20, 20, .35);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(180, 20, 20, .42);
+    }
+
+    .btn-submit:active {
+      transform: none;
+    }
+
+    /* ── SUCCESS ──────────────────────────────────── */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+    }
+
+    .success-msg.visible {
+      display: block;
+      animation: fadeUp .4s ease;
+    }
+
+    .success-check {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, #2e7d4f, #45a368);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 4px 20px rgba(46, 125, 79, .3);
+    }
+
+    .success-msg h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      color: var(--ocean);
+      margin-bottom: 12px;
+    }
+
+    .success-msg p {
+      color: var(--muted);
+      font-size: .97rem;
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    footer {
+      background: var(--ocean);
+      color: rgba(255, 255, 255, .6);
+      text-align: center;
+      padding: 24px;
+      font-size: .82rem;
+    }
+
+    footer a {
+      color: rgba(255, 255, 255, .75);
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────── */
+    @media (max-width: 600px) {
+      .card {
+        padding: 28px 22px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.span2 {
+        grid-column: span 1;
+      }
+
+      .submit-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-submit {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <img src="logo.png" alt="Rental Holidays logo"
+          style="width:100%;height:100%;object-fit:cover;border-radius:12px;" />
+      </div>
+      <div class="logo-text">
+        Rental Holidays
+        <span>Makes Me Happy</span>
+      </div>
+    </div>
+    <h1>Trabaja con Nosotros</h1>
+    <p>Envíanos tu candidatura y forma parte de nuestro equipo. Revisaremos tu perfil y nos pondremos en contacto
+      contigo.</p>
+  </header>
+
+  <div class="card-wrap">
+    <div class="card">
+
+      <div class="success-msg" id="upload-success">
+        <div class="success-check">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h2>¡Candidatura enviada!</h2>
+        <p>Hemos recibido tu CV. Revisaremos tu perfil y nos pondremos en contacto contigo si tu candidatura encaja con
+          nuestras necesidades.<br><br>¡Gracias por tu interés en Rental Holidays!</p>
+      </div>
+
+      <div id="form-content">
+
+        <!-- ZONA DE SUBIDA -->
+        <div class="upload-area" id="dropZone">
+          <input type="file" id="cvFile" accept=".pdf,.doc,.docx" onchange="handleFileSelect(this)" />
+          <div class="upload-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </div>
+          <h3>Arrastra tu CV aquí</h3>
+          <p>o haz clic para seleccionar el archivo</p>
+          <div class="formats">
+            <span class="badge">PDF</span>
+            <span class="badge">DOC</span>
+            <span class="badge">DOCX</span>
+            <span class="badge">Máx. 5 MB</span>
+          </div>
+        </div>
+
+        <div class="file-preview" id="filePreview">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+          <span id="fileName">archivo.pdf</span>
+          <button class="file-remove" onclick="removeFile()" title="Eliminar">✕</button>
+        </div>
+
+        <!-- DATOS DE CONTACTO -->
+        <div class="section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="7" r="4" />
+            <path d="M20 21v-2a8 8 0 00-16 0v2" />
+          </svg>
+          Datos de Contacto
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>Nombre <span class="req">*</span></label>
+            <input type="text" id="u-nombre" placeholder="Tu nombre" />
+          </div>
+          <div class="field">
+            <label>Apellidos <span class="req">*</span></label>
+            <input type="text" id="u-apellidos" placeholder="Tus apellidos" />
+          </div>
+          <div class="field">
+            <label>Correo electrónico <span class="req">*</span></label>
+            <input type="email" id="u-email" placeholder="correo@ejemplo.com" />
+          </div>
+          <div class="field">
+            <label>Teléfono <span class="req">*</span></label>
+            <input type="tel" id="u-telefono" placeholder="+34 600 000 000" />
+          </div>
+          <div class="field span2">
+            <label>Puesto al que aspiras</label>
+            <select id="u-puesto">
+              <option value="">Selecciona una opción...</option>
+              <option>Gestor/a de Alquileres</option>
+              <option>Atención al Cliente</option>
+              <option>Marketing y Redes Sociales</option>
+              <option>Administración</option>
+              <option>Mantenimiento</option>
+              <option>Limpieza y Housekeeping</option>
+              <option>Comercial / Ventas</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="field span2">
+            <label>Experiencia</label>
+            <textarea id="u-experiencia"
+              placeholder="Cuéntanos tu experiencia laboral y por qué quieres unirte a nuestro equipo..."></textarea>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <p class="privacy-note">Tus datos se tratarán conforme al <a
+              href="https://www.boe.es/eli/es/lo/2018/12/05/3/con" target="_blank" rel="noopener">RGPD (UE) 2016/679 y
+              la LOPDGDD (LO 3/2018)</a> con fines de selección de personal. Consulta nuestro <a
+              href="aviso-privacidad.html" target="_blank" rel="noopener">Aviso de Privacidad</a>.</p>
+          <button class="btn-submit" onclick="submitUpload()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+            Enviar candidatura
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Rental Holidays Experience S.L. · Ronda de Circunvalación 188, Castellón · <a href="tel:+34674754432">+34 674
+      754 432</a> · <a href="aviso-privacidad.html" target="_blank" rel="noopener">Aviso de Privacidad</a>
+  </footer>
+
+  <script>
+    // 👉 CAMBIA ESTA URL por la tuya después de publicar el script en Google
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwm4OE_zm7JBsDzmrzHoPhnFV4ns8bV4lAOC89-Pl99FlDsTtoXw0T4HGROEEGPSTqK/exec';
+
+    // ── FILE UPLOAD
+    function handleFileSelect(input) {
+      const file = input.files[0];
+      if (!file) return;
+      document.getElementById('fileName').textContent = file.name;
+      document.getElementById('filePreview').classList.add('visible');
+    }
+    function removeFile() {
+      document.getElementById('cvFile').value = '';
+      document.getElementById('filePreview').classList.remove('visible');
+    }
+
+    // ── DRAG & DROP
+    const dz = document.getElementById('dropZone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file) {
+        document.getElementById('cvFile').files = e.dataTransfer.files;
+        document.getElementById('fileName').textContent = file.name;
+        document.getElementById('filePreview').classList.add('visible');
+      }
+    });
+
+    // ── SUBMIT
+    async function submitUpload() {
+      const nombre = document.getElementById('u-nombre').value.trim();
+      const apellidos = document.getElementById('u-apellidos').value.trim();
+      const email = document.getElementById('u-email').value.trim();
+      const telefono = document.getElementById('u-telefono').value.trim();
+      const puesto = document.getElementById('u-puesto').value;
+      const experiencia = document.getElementById('u-experiencia').value.trim();
+      const cvFile = document.getElementById('cvFile').files[0];
+
+      if (!nombre || !apellidos || !email || !telefono) {
+        alert('Por favor, completa todos los campos obligatorios (marcados con *).');
+        return;
+      }
+
+      const btn = document.querySelector('.btn-submit');
+      btn.disabled = true;
+      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation:spin 1s linear infinite"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg> Enviando...';
+
+      try {
+        const payload = { nombre, apellidos, email, telefono, puesto, experiencia };
+
+        if (cvFile) {
+          const base64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = reject;
+            reader.readAsDataURL(cvFile);
+          });
+          payload.cvBase64 = base64;
+          payload.cvNombre = cvFile.name;
+          payload.cvTipo = cvFile.type;
+        }
+
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify(payload)
+        });
+
+        document.getElementById('form-content').style.display = 'none';
+        document.getElementById('upload-success').classList.add('visible');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      } catch (err) {
+        alert('Error de conexión. Comprueba tu internet e inténtalo de nuevo.');
+        btn.disabled = false;
+        btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Enviar candidatura';
+      }
+    }
+  </script>
+  <style>
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .btn-submit:disabled {
+      opacity: .75;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+  </style>
+</body>
+
+</html>

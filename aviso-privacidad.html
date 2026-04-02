@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aviso de Privacidad – Rental Holidays</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ocean:   #1a4a6b;
+      --sky:     #3a7ca5;
+      --sand:    #f5ede0;
+      --terracota: #c0623c;
+      --white:   #fdfaf6;
+      --text:    #2a2118;
+      --muted:   #7a6e63;
+      --border:  #ddd3c5;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, var(--ocean) 0%, var(--sky) 60%, #5fa8d3 100%);
+      padding: 48px 24px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(212,168,83,.12) 0%, transparent 40%);
+    }
+    .header::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0; height: 50px;
+      background: var(--white);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .logo-wrap {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin-bottom: 24px; position: relative;
+    }
+    .logo-icon {
+      width: 44px; height: 44px; background: white; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+    }
+    .logo-icon svg { width: 26px; height: 26px; }
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600; color: white;
+      letter-spacing: .04em; line-height: 1.15;
+    }
+    .logo-text span { display: block; font-size: .75rem; font-weight: 400; letter-spacing: .18em; opacity: .8; text-transform: uppercase; }
+    .header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 600; color: white; line-height: 1.2;
+      margin-bottom: 10px; position: relative;
+    }
+    .header p { font-size: .92rem; color: rgba(255,255,255,.75); position: relative; }
+
+    /* CONTENT */
+    .content {
+      max-width: 820px;
+      margin: -14px auto 0;
+      padding: 0 20px 64px;
+      position: relative; z-index: 2;
+    }
+    .card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 52px 56px;
+      box-shadow: 0 10px 36px rgba(0,0,0,.07);
+    }
+
+    /* INDEX */
+    .index-box {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 40px;
+    }
+    .index-box h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600; color: var(--ocean);
+      margin-bottom: 14px;
+    }
+    .index-box ol {
+      list-style: decimal inside;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .index-box ol li a {
+      color: var(--sky); text-decoration: none; font-size: .9rem;
+      transition: color .15s;
+    }
+    .index-box ol li a:hover { color: var(--terracota); text-decoration: underline; }
+
+    /* SECTIONS */
+    .section {
+      margin-bottom: 38px;
+      padding-bottom: 38px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .section-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px;
+      background: var(--ocean); color: white;
+      border-radius: 50%; font-size: .78rem; font-weight: 700;
+      flex-shrink: 0; margin-right: 10px;
+    }
+    .section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600; color: var(--ocean);
+      display: flex; align-items: center;
+      margin-bottom: 16px;
+    }
+    .section p {
+      font-size: .95rem; line-height: 1.75; color: var(--text);
+      margin-bottom: 12px;
+    }
+    .section p:last-child { margin-bottom: 0; }
+
+    /* TABLE */
+    .data-table {
+      width: 100%; border-collapse: collapse;
+      margin: 16px 0; font-size: .88rem;
+    }
+    .data-table th {
+      background: var(--ocean); color: white;
+      padding: 10px 14px; text-align: left; font-weight: 600;
+      font-size: .82rem; letter-spacing: .04em; text-transform: uppercase;
+    }
+    .data-table th:first-child { border-radius: 8px 0 0 0; }
+    .data-table th:last-child  { border-radius: 0 8px 0 0; }
+    .data-table td {
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      vertical-align: top; line-height: 1.55;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:nth-child(even) td { background: var(--sand); }
+
+    /* RIGHTS LIST */
+    .rights-list {
+      display: flex; flex-direction: column; gap: 10px;
+      margin: 16px 0;
+    }
+    .right-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: var(--sand); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 16px;
+    }
+    .right-badge {
+      background: var(--ocean); color: white;
+      border-radius: 6px; padding: 3px 9px;
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: .05em; flex-shrink: 0; margin-top: 1px;
+    }
+    .right-item p { margin: 0; font-size: .88rem; line-height: 1.55; }
+    .right-item strong { color: var(--ocean); display: block; margin-bottom: 2px; }
+
+    /* HIGHLIGHT BOX */
+    .highlight {
+      background: #e8f3fb;
+      border-left: 4px solid var(--sky);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-size: .9rem; line-height: 1.6; color: var(--text);
+    }
+    .highlight strong { color: var(--ocean); }
+
+    /* UPDATE DATE */
+    .update-note {
+      text-align: center;
+      font-size: .8rem; color: var(--muted);
+      margin-top: 32px; padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ocean); color: rgba(255,255,255,.6);
+      text-align: center; padding: 22px; font-size: .82rem;
+    }
+    footer a { color: rgba(255,255,255,.75); }
+
+    @media (max-width: 640px) {
+      .card { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 20 Q8 12 16 14 Q24 16 28 10" stroke="#1a4a6b" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M4 24 Q8 16 16 18 Q24 20 28 14" stroke="#3a7ca5" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M10 8 L16 4 L22 8 L22 18 L10 18 Z" fill="#d4a853" opacity=".85"/>
+        <path d="M13 18 L13 12 L19 12 L19 18" fill="#1a4a6b"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      Rental Holidays
+      <span>Mediterranean Style</span>
+    </div>
+  </div>
+  <h1>Política de Privacidad</h1>
+  <p>Formulario de candidatura y selección de personal</p>
+</header>
+
+<div class="content">
+  <div class="card">
+
+    <!-- ÍNDICE -->
+    <div class="index-box">
+      <h2>Índice de contenidos</h2>
+      <ol>
+        <li><a href="#s1">Responsable del tratamiento</a></li>
+        <li><a href="#s2">Datos que recopilamos</a></li>
+        <li><a href="#s3">Finalidad y base jurídica del tratamiento</a></li>
+        <li><a href="#s4">Plazo de conservación</a></li>
+        <li><a href="#s5">Destinatarios y cesión de datos</a></li>
+        <li><a href="#s6">Transferencias internacionales</a></li>
+        <li><a href="#s7">Tus derechos</a></li>
+        <li><a href="#s8">Cómo ejercer tus derechos</a></li>
+        <li><a href="#s9">Reclamación ante la AEPD</a></li>
+        <li><a href="#s10">Seguridad de los datos</a></li>
+        <li><a href="#s11">Cambios en esta política</a></li>
+      </ol>
+    </div>
+
+    <!-- 1 -->
+    <div class="section" id="s1">
+      <h2><span class="section-num">1</span> Responsable del tratamiento</h2>
+      <table class="data-table">
+        <tr><th>Dato</th><th>Información</th></tr>
+        <tr><td><strong>Denominación social</strong></td><td>Rental Holidays Experience, S.L.</td></tr>
+        <tr><td><strong>CIF</strong></td><td>B12698940</td></tr>
+        <tr><td><strong>Domicilio</strong></td><td>Ronda de Circunvalación, 188 – 12003 Castellón de la Plana (Castellón)</td></tr>
+        <tr><td><strong>Teléfono</strong></td><td><a href="tel:+34674754432">+34 674 754 432</a></td></tr>
+        <tr><td><strong>Correo de contacto</strong></td><td><a href="mailto:info@rentalholidays.es">info@rentalholidays.es</a></td></tr>
+        <tr><td><strong>Actividad</strong></td><td>Gestión de alojamientos turísticos y alquileres vacacionales en la Costa Mediterránea</td></tr>
+      </table>
+    </div>
+
+    <!-- 2 -->
+    <div class="section" id="s2">
+      <h2><span class="section-num">2</span> Datos que recopilamos</h2>
+      <p>A través del formulario de candidatura tratamos las siguientes categorías de datos personales:</p>
+      <table class="data-table">
+        <tr><th>Categoría</th><th>Datos concretos</th></tr>
+        <tr><td><strong>Identificativos</strong></td><td>Nombre y apellidos</td></tr>
+        <tr><td><strong>Contacto</strong></td><td>Correo electrónico y teléfono</td></tr>
+        <tr><td><strong>Currículum vitae</strong></td><td>Historial formativo, experiencia laboral, competencias e idiomas</td></tr>
+        <tr><td><strong>Candidatura</strong></td><td>Puesto al que aspiras y texto de experiencia libre</td></tr>
+        <tr><td><strong>Otros voluntarios</strong></td><td>Foto de perfil y enlace a LinkedIn o web personal (solo si los facilitas)</td></tr>
+      </table>
+      <div class="highlight">
+        <strong>Datos sensibles:</strong> Te pedimos que no incluyas en tu currículum ni en el campo de experiencia datos de categoría especial (salud, religión, orientación sexual, afiliación sindical, etc.). Si los incluyeras voluntariamente, el tratamiento quedaría amparado por tu consentimiento explícito conforme al art. 9.2.a) RGPD.
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="section" id="s3">
+      <h2><span class="section-num">3</span> Finalidad y base jurídica del tratamiento</h2>
+      <table class="data-table">
+        <tr><th>Finalidad</th><th>Base jurídica (art. 6 RGPD)</th></tr>
+        <tr>
+          <td><strong>Gestionar y evaluar tu candidatura</strong> para un puesto en Rental Holidays Experience, S.L.</td>
+          <td>Ejecución de medidas precontractuales a petición del interesado <em>(art. 6.1.b)</em></td>
+        </tr>
+        <tr>
+          <td><strong>Conservar tu perfil en nuestra bolsa de empleo</strong> para futuras vacantes que encajen con tu perfil</td>
+          <td>Consentimiento del interesado <em>(art. 6.1.a)</em></td>
+        </tr>
+        <tr>
+          <td><strong>Cumplir obligaciones legales</strong> derivadas de la normativa laboral y de prevención de riesgos si se produce una contratación</td>
+          <td>Obligación legal <em>(art. 6.1.c)</em></td>
+        </tr>
+      </table>
+      <p>El envío del formulario implica tu consentimiento para la gestión de la candidatura. Si no se produce contratación y deseas que conservemos tu perfil para futuras vacantes, te lo comunicaremos expresamente y podrás aceptar o rechazar.</p>
+    </div>
+
+    <!-- 4 -->
+    <div class="section" id="s4">
+      <h2><span class="section-num">4</span> Plazo de conservación</h2>
+      <p>Tus datos serán conservados durante el tiempo estrictamente necesario para la finalidad que los motivó:</p>
+      <table class="data-table">
+        <tr><th>Supuesto</th><th>Plazo</th></tr>
+        <tr><td>Candidatura no seleccionada (sin bolsa de empleo)</td><td><strong>12 meses</strong> desde la recepción de la candidatura</td></tr>
+        <tr><td>Candidatura en bolsa de empleo activa (con tu consentimiento)</td><td><strong>24 meses</strong> desde la última actualización o renovación del consentimiento</td></tr>
+        <tr><td>Contratación efectiva</td><td>Durante la vigencia de la relación laboral + los plazos legales de prescripción aplicables (mínimo <strong>4 años</strong> por obligaciones laborales y de Seguridad Social)</td></tr>
+      </table>
+      <p>Transcurridos estos plazos, los datos serán bloqueados y posteriormente suprimidos o anonimizados de forma irreversible.</p>
+    </div>
+
+    <!-- 5 -->
+    <div class="section" id="s5">
+      <h2><span class="section-num">5</span> Destinatarios y cesión de datos</h2>
+      <p>Rental Holidays Experience, S.L. <strong>no cede ni vende tus datos a terceros</strong> con fines comerciales o publicitarios.</p>
+      <p>Únicamente podrán acceder a tus datos:</p>
+      <table class="data-table">
+        <tr><th>Destinatario</th><th>Motivo</th></tr>
+        <tr><td>Personal interno de RRHH y dirección</td><td>Evaluación de la candidatura</td></tr>
+        <tr><td>Proveedores de servicios tecnológicos (encargados del tratamiento)</td><td>Alojamiento web y gestión del correo electrónico, con los que se suscribe el correspondiente Acuerdo de Encargo de Tratamiento conforme al art. 28 RGPD</td></tr>
+        <tr><td>Administraciones Públicas y organismos oficiales</td><td>Exclusivamente cuando exista obligación legal (p. ej. Seguridad Social en caso de contratación)</td></tr>
+      </table>
+    </div>
+
+    <!-- 6 -->
+    <div class="section" id="s6">
+      <h2><span class="section-num">6</span> Transferencias internacionales</h2>
+      <p>Con carácter general, tus datos <strong>no son transferidos fuera del Espacio Económico Europeo (EEE)</strong>. En el caso de que algún proveedor tecnológico requiriese una transferencia internacional, esta se realizará únicamente a países con decisión de adecuación de la Comisión Europea o bajo las garantías apropiadas previstas en el art. 46 RGPD (Cláusulas Contractuales Tipo).</p>
+    </div>
+
+    <!-- 7 -->
+    <div class="section" id="s7">
+      <h2><span class="section-num">7</span> Tus derechos</h2>
+      <p>De acuerdo con el RGPD (UE) 2016/679 y la LOPDGDD (LO 3/2018), puedes ejercer en cualquier momento los siguientes derechos:</p>
+      <div class="rights-list">
+        <div class="right-item">
+          <span class="right-badge">ACCESO</span>
+          <p><strong>Derecho de acceso</strong> Conocer qué datos personales tuyos tratamos, su origen, finalidad y destinatarios.</p>
+        </div>
+        <div class="right-item">
+          <span class="right-badge">RECTIF.</span>
+          <p><strong>Derecho de rectificación</strong> Solicitar la corrección de datos inexactos o incompletos.</p>
+        </div>
+        <div class="right-item">
+          <span class="right-badge">SUPRES.</span>
+          <p><strong>Derecho de supresión ("derecho al olvido")</strong> Pedir que eliminemos tus datos cuando, entre otros motivos, ya no sean necesarios para la finalidad con que fueron recogidos o retires el consentimiento.</p>
+        </div>
+        <div class="right-item">
+          <span class="right-badge">LIMIT.</span>
+          <p><strong>Derecho de limitación del tratamiento</strong> Solicitar que suspendamos temporalmente el tratamiento de tus datos en los supuestos previstos en el art. 18 RGPD.</p>
+        </div>
+        <div class="right-item">
+          <span class="right-badge">PORTAB.</span>
+          <p><strong>Derecho de portabilidad</strong> Recibir tus datos en un formato estructurado y de uso común para transmitirlos a otro responsable (cuando el tratamiento se base en consentimiento o contrato y se realice por medios automatizados).</p>
+        </div>
+        <div class="right-item">
+          <span class="right-badge">OPOSIC.</span>
+          <p><strong>Derecho de oposición</strong> Oponerte en cualquier momento al tratamiento de tus datos por motivos relacionados con tu situación particular.</p>
+        </div>
+        <div class="right-item">
+          <span class="right-badge">CONSENT.</span>
+          <p><strong>Retirada del consentimiento</strong> Revocar en cualquier momento el consentimiento prestado, sin que ello afecte a la licitud del tratamiento realizado antes de la retirada.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="section" id="s8">
+      <h2><span class="section-num">8</span> Cómo ejercer tus derechos</h2>
+      <p>Puedes ejercer cualquiera de los derechos anteriores enviando una solicitud escrita a:</p>
+      <div class="highlight">
+        <strong>Por correo electrónico:</strong> <a href="mailto:info@rentalholidays.es">info@rentalholidays.es</a><br/>
+        <strong>Por correo postal:</strong> Rental Holidays Experience, S.L. — Ronda de Circunvalación, 188 – 12003 Castellón de la Plana<br/><br/>
+        Incluye en tu solicitud: nombre completo, copia de tu DNI o documento identificativo equivalente, derecho que deseas ejercer y, si es posible, referencia a tu candidatura.
+      </div>
+      <p>Responderemos en el plazo máximo de <strong>un mes</strong> desde la recepción de la solicitud (prorrogable otros dos meses en casos de especial complejidad, con notificación previa).</p>
+    </div>
+
+    <!-- 9 -->
+    <div class="section" id="s9">
+      <h2><span class="section-num">9</span> Reclamación ante la AEPD</h2>
+      <p>Si consideras que el tratamiento de tus datos no se ajusta a la normativa vigente, tienes derecho a presentar una reclamación ante la <strong>Agencia Española de Protección de Datos (AEPD)</strong>:</p>
+      <div class="highlight">
+        <strong>Web:</strong> <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a><br/>
+        <strong>Sede electrónica:</strong> <a href="https://sedeagpd.gob.es" target="_blank" rel="noopener">sedeagpd.gob.es</a><br/>
+        <strong>Dirección postal:</strong> C/ Jorge Juan, 6 – 28001 Madrid<br/>
+        <strong>Teléfono:</strong> 901 100 099 / 912 663 517
+      </div>
+      <p>Te recomendamos que, antes de acudir a la AEPD, te pongas en contacto con nosotros para intentar resolver cualquier incidencia de forma directa y ágil.</p>
+    </div>
+
+    <!-- 10 -->
+    <div class="section" id="s10">
+      <h2><span class="section-num">10</span> Seguridad de los datos</h2>
+      <p>Rental Holidays Experience, S.L. ha adoptado las medidas técnicas y organizativas necesarias para garantizar la seguridad, integridad y confidencialidad de los datos personales, con el fin de evitar su alteración, pérdida, tratamiento o acceso no autorizado, habida cuenta del estado de la tecnología, la naturaleza de los datos almacenados y los riesgos a los que están expuestos.</p>
+      <p>Entre otras medidas, aplicamos: cifrado de las comunicaciones (HTTPS), control de acceso restringido, copias de seguridad periódicas y formación al personal en materia de protección de datos.</p>
+    </div>
+
+    <!-- 11 -->
+    <div class="section" id="s11">
+      <h2><span class="section-num">11</span> Cambios en esta política</h2>
+      <p>Rental Holidays Experience, S.L. se reserva el derecho a modificar la presente política de privacidad para adaptarla a novedades legislativas, jurisprudenciales o de práctica empresarial. En caso de modificaciones sustanciales que afecten a candidaturas activas, te lo comunicaremos por correo electrónico.</p>
+      <p>Te recomendamos revisar esta página periódicamente.</p>
+    </div>
+
+    <div class="update-note">
+      Última actualización: <strong>abril de 2026</strong> · Normativa de referencia: Reglamento (UE) 2016/679 (RGPD) y Ley Orgánica 3/2018 (LOPDGDD)
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  © 2025 Rental Holidays Experience S.L. · Ronda de Circunvalación 188, Castellón · <a href="tel:+34674754432">+34 674 754 432</a>
+</footer>
+
+</body>
+</html>
